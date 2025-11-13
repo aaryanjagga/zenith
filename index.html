@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Goods - Curated Essentials</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aura-primary': '#6C63FF',
+                        'aura-secondary': '#FF6363',
+                        'aura-dark-text': '#333333',
+                        'aura-medium-text': '#666666',
+                        'aura-bg': '#F8F8F8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+
+    <header class="sticky top-0 z-50 bg-white shadow-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" onclick="renderPage('homePage')" class="text-2xl font-extrabold text-aura-primary transition-default">Zenith.</a>
+
+            <nav class="flex items-center space-x-6">
+                <a href="#" onclick="renderPage('homePage')" class="text-aura-medium-text hover:text-aura-primary transition-default hidden sm:inline font-bold text-lg">Home</a>
+                <a href="#" onclick="renderPage('profilePage')" class="text-aura-medium-text hover:text-aura-primary transition-default hidden sm:inline">Profile</a>
+                <a href="#" onclick="renderPage('categoriesPage')" class="text-aura-medium-text hover:text-aura-primary transition-default hidden sm:inline">Shop All</a>
+                <a href="#" onclick="renderPage('ordersPage')" class="text-aura-medium-text hover:text-aura-primary transition-default hidden sm:inline">Orders</a>
+
+                <button onclick="renderPage('cartPage')" class="relative p-2 rounded-lg hover:bg-gray-100 transition-default">
+                    <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-aura-secondary rounded-full transform translate-x-1/2 -translate-y-1/2">0</span>
+                </button>
+
+                <button id="mobile-menu-button" class="sm:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-[80vh]">
+        
+        <section id="profilePage" class="page-section">
+            <h1 class="text-4xl font-extrabold text-aura-dark-text mb-8">My Zenith Profile</h1>
+            
+            <div class="bg-white p-6 sm:p-10 rounded-xl shadow-lg">
+                <div id="profile-status" class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                    <div>
+                        <p class="text-3xl font-bold text-aura-dark-text mb-2">Welcome Back,</p>
+                        <p id="profile-username" class="text-xl text-aura-medium-text"></p>
+                    </div>
+                    <button id="auth-button" class="mt-4 sm:mt-0 px-6 py-3 bg-aura-primary text-white font-bold rounded-xl hover:bg-aura-primary-dark transition-default" onclick="toggleAuth()">
+                        Simulate Login
+                    </button>
+                </div>
+
+                <div class="mt-8 border-t pt-6">
+                    <h2 class="text-2xl font-bold text-aura-dark-text mb-4">Account Details (Mock)</h2>
+                    <div class="space-y-3 text-aura-medium-text">
+                        <p><span class="font-semibold text-aura-dark-text">Email:</span> user@zenith.com</p>
+                        <p><span class="font-semibold text-aura-dark-text">Status:</span> <span id="auth-status-text">Logged Out</span></p>
+                        <p><span class="font-semibold text-aura-dark-text">Orders Placed:</span> <span id="orders-count">0</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                   <button onclick="renderPage('categoriesPage')" class="px-8 py-4 bg-aura-secondary text-white text-xl font-bold rounded-xl shadow-lg shadow-red-200 hover:bg-red-500 transform transition-default">
+                    Start Shopping (Buy)
+                </button>
+            </div>
+        </section>
+
+
+        <section id="homePage" class="page-section active">
+            <div id="hero-elements" class="text-center py-20 bg-white rounded-xl shadow-lg mb-16 overflow-hidden">
+                <p class="text-lg font-semibold text-aura-primary mb-4 hero-text">Zenith Goods</p>
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight text-aura-dark-text hero-text">
+                    Curated. <span class="text-aura-primary">Minimal.</span> You.
+                </h1>
+                <p class="max-w-3xl mx-auto text-xl text-aura-medium-text mb-10 hero-text">
+                    Discover essentials that blend seamlessly into your life, designed for clarity and purpose.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 hero-text">
+                    <a href="#" onclick="renderPage('categoriesPage')" class="px-8 py-3 bg-aura-primary text-white text-lg font-semibold rounded-xl shadow-aura-primary hover:bg-aura-primary-dark transform hover:scale-105 transition-default">
+                        View All Collections
+                    </a>
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-aura-dark-text">Featured Products</h2>
+                <div id="featured-products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    </div>
+            </div>
+        </section>
+
+        <section id="categoriesPage" class="page-section">
+            <h1 class="text-4xl font-extrabold text-aura-dark-text mb-8">Shop All Products</h1>
+
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 p-4 bg-white rounded-xl shadow-sm">
+                <div class="flex space-x-2 mb-4 md:mb-0">
+                    <button class="category-filter-btn px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 transition-default active-filter bg-aura-primary text-white" data-category="All">All</button>
+                    <button class="category-filter-btn px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 transition-default bg-white text-aura-dark-text" data-category="Home & Decor">Home & Decor</button>
+                    <button class="category-filter-btn px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 transition-default bg-white text-aura-dark-text" data-category="Tech & Gadgets">Tech & Gadgets</button>
+                    <button class="category-filter-btn px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 transition-default bg-white text-aura-dark-text" data-category="Apparel & Accessories">Apparel & Accessories</button>
+                </div>
+                <div class="relative">
+                    <select id="sort-dropdown" class="p-2 border border-gray-300 rounded-lg focus:ring-aura-primary focus:border-aura-primary transition-default">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="price-asc">Price (Low to High)</option>
+                        <option value="price-desc">Price (High to Low)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="all-products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                </div>
+        </section>
+
+        <section id="productPage" class="page-section">
+            <div id="product-details-container" class="bg-white p-6 sm:p-10 rounded-xl shadow-lg grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div id="product-image-section">
+                    <img id="main-product-image" class="w-full h-auto object-cover rounded-xl shadow-md border border-gray-100 transition-default"
+                            src="https://placehold.co/600x600/6C63FF/ffffff?text=Product" alt="Product Image">
+                    </div>
+
+                <div>
+                    <h1 id="product-name" class="text-4xl font-extrabold text-aura-dark-text mb-4">Product Name</h1>
+                    <p id="product-description" class="text-aura-medium-text text-lg mb-6">Product Description goes here...</p>
+
+                    <p class="text-3xl font-bold mb-8 text-aura-primary transition-default" id="product-price">₹0.00</p>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold mb-3">Color: <span id="selected-variant" class="font-normal text-aura-medium-text">White</span></h3>
+                        <div class="flex space-x-3">
+                            <button class="variant-swatch w-8 h-8 rounded-full bg-gray-900 border-4 border-white shadow-md transition-default hover:scale-110" onclick="updateVariant(this, 'Black')"></button>
+                            <button class="variant-swatch w-8 h-8 rounded-full bg-gray-200 border-4 border-gray-500 shadow-md transition-default hover:scale-110" onclick="updateVariant(this, 'White')"></button>
+                            <button class="variant-swatch w-8 h-8 rounded-full bg-red-400 border-4 border-white shadow-md transition-default hover:scale-110" onclick="updateVariant(this, 'Coral')"></button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4 mb-8">
+                        <h3 class="text-lg font-semibold">Quantity:</h3>
+                        <div class="flex items-center border border-gray-300 rounded-lg">
+                            <button class="p-2 hover:bg-gray-100 rounded-l-lg transition-default" onclick="changeQuantity(-1)">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                            </button>
+                            <span id="product-quantity" class="px-4 text-lg font-medium quantity-bounce">1</span>
+                            <button class="p-2 hover:bg-gray-100 rounded-r-lg transition-default" onclick="changeQuantity(1)">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="add-to-cart-btn" class="w-full py-4 bg-aura-secondary text-white text-xl font-bold rounded-xl shadow-lg shadow-red-200 hover:bg-red-500 transform hover:scale-[1.01] transition-default" onclick="addToCart(currentProduct.id, document.getElementById('product-quantity').innerText)">
+                        Add to Cart
+                    </button>
+                    <div id="cart-feedback-message" class="mt-4 text-center text-sm font-medium hidden"></div>
+
+                </div>
+            </div>
+
+            <div class="bg-white p-6 sm:p-10 rounded-xl shadow-lg mt-8">
+                <h2 class="text-2xl font-bold text-aura-dark-text mb-4 border-b pb-2">Contextual Summary</h2>
+                <p id="wikipedia-summary" class="text-aura-medium-text italic">
+                    <span class="font-semibold text-aura-primary">Loading...</span> This section would typically fetch a concise summary about the product category or design philosophy from a service like Wikipedia to provide deeper context, demonstrating a rich, integrated content experience.
+                </p>
+            </div>
+        </section>
+
+        <section id="cartPage" class="page-section">
+            <h1 class="text-4xl font-extrabold text-aura-dark-text mb-8">Your Cart</h1>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
+                    <div id="cart-items-container" class="space-y-6">
+                        <div id="empty-cart-message" class="text-center py-10 text-aura-medium-text text-lg">Your cart is currently empty.</div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                        <h2 class="text-2xl font-bold mb-4 border-b pb-3 text-aura-dark-text">Order Summary</h2>
+                        <div class="space-y-3 text-lg">
+                            <div class="flex justify-between">
+                                <span>Subtotal:</span>
+                                <span id="cart-subtotal" class="font-medium">₹0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Shipping:</span>
+                                <span class="font-medium">Free</span>
+                            </div>
+                            <div class="flex justify-between border-t pt-4 text-xl font-extrabold text-aura-dark-text">
+                                <span>Total:</span>
+                                <span id="cart-total">₹0.00</span>
+                            </div>
+                        </div>
+                        <button id="checkout-btn" onclick="checkAuthAndStartCheckout()" class="mt-6 w-full py-3 bg-aura-primary text-white text-lg font-bold rounded-xl hover:bg-aura-primary-dark transform transition-default disabled:opacity-50" disabled>
+                            Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkoutPages" class="page-section">
+            <h1 class="text-4xl font-extrabold text-aura-dark-text mb-8">Checkout</h1>
+
+            <div id="checkout-progress" class="flex justify-between max-w-xl mx-auto mb-10 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="step-dot w-8 h-8 rounded-full bg-aura-primary text-white flex items-center justify-center font-bold transition-default">1</div>
+                    <span class="text-sm mt-1 font-semibold text-aura-primary">Shipping</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="step-dot w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold transition-default">2</div>
+                    <span class="text-sm mt-1 text-gray-500">Payment</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="step-dot w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold transition-default">3</div>
+                    <span class="text-sm mt-1 text-gray-500">Review</span>
+                </div>
+            </div>
+
+            <div id="checkout-step-content" class="relative overflow-hidden bg-white p-6 sm:p-10 rounded-xl shadow-lg">
+                <div id="step-wrapper" class="flex w-[300%] checkout-step-container">
+                    <div id="checkout-shipping-page" class="w-1/3 p-4">
+                        <h2 class="text-3xl font-bold mb-6">1. Shipping Details</h2>
+                        <form id="shipping-form" class="space-y-4">
+                            <input type="text" placeholder="Full Name" value="Aaryan Jagga" required class="w-full p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                            <input type="email" placeholder="Email Address" value="user@zenith.com" required class="w-full p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                            <input type="text" placeholder="Address Line 1" value="123 Minimalist Lane" required class="w-full p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                            <div class="flex space-x-4">
+                                <input type="text" placeholder="City" value="Clarity" required class="w-1/2 p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                                <input type="text" placeholder="Zip Code" value="10001" required class="w-1/2 p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                            </div>
+                            <button type="submit" class="w-full py-3 mt-6 bg-aura-primary text-white font-bold rounded-lg hover:bg-aura-primary-dark transition-default">
+                                Continue to Payment
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="checkout-payment-page" class="w-1/3 p-4">
+                        <h2 class="text-3xl font-bold mb-6">2. Payment Method</h2>
+                        <div class="space-y-4">
+                            <div class="p-4 border rounded-xl cursor-pointer hover:bg-gray-50 transition-default payment-option selected-payment border-aura-primary" data-method="cod" onclick="selectPayment('cod')">
+                                <label class="flex items-center space-x-3 text-lg font-medium">
+                                    <input type="radio" name="payment-method" checked class="text-aura-primary focus:ring-aura-primary">
+                                    <span>Cash on Delivery (COD)</span>
+                                </label>
+                            </div>
+
+                            <div class="p-4 border rounded-xl cursor-pointer hover:bg-gray-50 transition-default payment-option border-gray-200" data-method="card" onclick="selectPayment('card')">
+                                <label class="flex items-center space-x-3 text-lg font-medium">
+                                    <input type="radio" name="payment-method" class="text-aura-primary focus:ring-aura-primary">
+                                    <span>Credit Card</span>
+                                </label>
+                            </div>
+
+                            <div class="p-4 border rounded-xl cursor-pointer hover:bg-gray-50 transition-default payment-option border-gray-200" data-method="paypal" onclick="selectPayment('paypal')">
+                                <label class="flex items-center space-x-3 text-lg font-medium">
+                                    <input type="radio" name="payment-method" class="text-aura-primary focus:ring-aura-primary">
+                                    <span>UPI/Netbanking (Mock)</span>
+                                </label>
+                            </div>
+
+                            <form id="card-form" class="space-y-4 p-4 border rounded-lg bg-gray-50 transition-[max-height] duration-500 overflow-hidden" style="max-height: 0; padding: 0;">
+                                <input type="text" placeholder="Card Number" value="1234 5678 9012 3456" required class="w-full p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                                <input type="text" placeholder="Name on Card" value="Zenith Customer" required class="w-full p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                                <div class="flex space-x-4">
+                                    <input type="text" placeholder="MM/YY" value="12/26" required class="w-1/2 p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                                    <input type="text" placeholder="CVV" value="123" required class="w-1/2 p-3 border-b-2 border-gray-200 focus:border-aura-primary outline-none transition-default">
+                                </div>
+                            </form>
+                            <button onclick="nextCheckoutStep()" class="w-full py-3 mt-6 bg-aura-primary text-white font-bold rounded-lg hover:bg-aura-primary-dark transition-default">
+                                Continue to Review
+                            </button>
+                            <button onclick="prevCheckoutStep()" class="w-full py-2 mt-2 text-aura-medium-text font-medium rounded-lg hover:text-aura-dark-text transition-default">
+                                Back to Shipping
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="checkout-review-page" class="w-1/3 p-4">
+                        <h2 class="text-3xl font-bold mb-6">3. Review Order</h2>
+                        <div id="review-summary" class="bg-gray-50 p-6 rounded-xl space-y-4 mb-8">
+                            <h3 class="text-xl font-bold border-b pb-2">Items</h3>
+                            <div id="review-items-container" class="space-y-3 max-h-60 overflow-y-auto">
+                                </div>
+                            <div class="border-t pt-4 space-y-2">
+                                <div class="flex justify-between font-medium"><span>Subtotal:</span> <span id="review-subtotal"></span></div>
+                                <div class="flex justify-between font-medium"><span>Shipping:</span> <span>Free</span></div>
+                                <div class="flex justify-between text-2xl font-extrabold text-aura-primary"><span>Total:</span> <span id="review-total"></span></div>
+                            </div>
+                        </div>
+
+                        <button onclick="placeOrder()" class="w-full py-4 bg-aura-secondary text-white text-xl font-bold rounded-xl hover:bg-red-500 transform transition-default shadow-lg shadow-red-200">
+                            Place Order
+                        </button>
+                        <button onclick="prevCheckoutStep()" class="w-full py-2 mt-2 text-aura-medium-text font-medium rounded-lg hover:text-aura-dark-text transition-default">
+                            Back to Payment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="confirmationPage" class="page-section">
+            <div id="confetti-area" class="text-center py-20 bg-white rounded-xl shadow-lg">
+                <svg class="w-20 h-20 mx-auto text-aura-success mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <h1 class="text-5xl font-extrabold text-aura-dark-text mb-4">Order Confirmed!</h1>
+                <p class="text-xl text-aura-medium-text mb-8">Thank you for choosing Zenith Goods. Your order is being processed.</p>
+                <p class="text-2xl font-bold mb-10">Order ID: <span id="order-id" class="text-aura-primary pulse-animation">#ZNT-123456</span></p>
+                <button onclick="renderPage('ordersPage')" class="px-8 py-3 bg-aura-primary text-white text-lg font-semibold rounded-xl shadow-aura-primary hover:bg-aura-primary-dark transition-default">
+                    View Orders
+                </button>
+            </div>
+        </section>
+
+        <section id="ordersPage" class="page-section">
+            <h1 class="text-4xl font-extrabold text-aura-dark-text mb-8">My Orders</h1>
+            <div id="empty-orders-message" class="text-center py-10 text-aura-medium-text text-lg hidden bg-white rounded-xl shadow-lg mb-6">You haven't placed any orders yet.</div>
+            
+            <div id="orders-list-container" class="bg-white p-6 rounded-xl shadow-lg space-y-6">
+                </div>
+        </section>
+
+        <section id="trackOrderPage" class="page-section">
+            <h1 class="text-4xl font-extrabold text-aura-dark-text mb-8">Track Order <span id="tracking-order-id" class="text-aura-primary"></span></h1>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div id="tracking-details">
+                    </div>
+                <button onclick="renderPage('ordersPage')" class="mt-8 px-6 py-3 bg-gray-200 text-aura-dark-text font-bold rounded-lg hover:bg-gray-300 transition-default">
+                    Back to Orders
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-6 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-aura-medium-text text-sm">
+                Zenith—developed by <span class="font-semibold text-aura-dark-text">Aaryan Jagga</span>
+            </p>
+        </div>
+    </footer>
+
+    <div id="truck-animation-overlay" class="truck-animation-container">
+        <div id="animation-capsule" class="bg-white p-8 rounded-full shadow-2xl flex items-center justify-center relative w-72 h-32 transition-default overflow-hidden">
+            <div id="truck-scene" class="absolute w-[140px] h-[60px] flex items-center transition-default transform">
+                <div id="truck-art" class="truck-body">
+                    <div class="truck-cab"></div>
+                    <div class="truck-wheel wheel-front"></div>
+                    <div class="truck-wheel wheel-back"></div>
+                    <div class="absolute inset-0 w-[100px] h-[40px] bg-[#555] rounded-tl-none rounded-bl-none rounded-r-sm left-0 top-0">
+                        <div class="truck-box" id="animated-box"></div>
+                        <div id="door-left" class="truck-door truck-door-left"></div>
+                        <div id="door-right" class="truck-door truck-door-right"></div>
+                    </div>
+                </div>
+            </div>
+            <p id="processing-message" class="text-xl font-bold text-aura-primary opacity-0 transition-opacity duration-300">Processing Order...</p>
+        </div>
+    </div>
+    
+    <div id="feedback-container" class="fixed bottom-4 right-4 z-[1001] space-y-2">
+        </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full">
+            <h2 id="auth-title" class="text-3xl font-extrabold text-aura-primary mb-4">Simulated Login</h2>
+            <p id="auth-subtitle" class="text-aura-medium-text mb-6">Use 'user'/'pass' or register a new account.</p>
+            
+            <form id="login-form" class="auth-form active" onsubmit="simulateLogin(event)">
+                <input type="email" placeholder="Email (user@zenith.com)" value="user@zenith.com" required class="w-full p-3 border border-gray-300 rounded-lg focus:border-aura-primary outline-none transition-default mb-4">
+                <input type="password" placeholder="Password (pass)" value="pass" required class="w-full p-3 border border-gray-300 rounded-lg focus:border-aura-primary outline-none transition-default mb-6">
+                <button type="submit" class="w-full py-3 bg-aura-primary text-white font-bold rounded-lg hover:bg-aura-primary-dark transition-default">
+                    Log In
+                </button>
+            </form>
+
+            <form id="register-form" class="auth-form" onsubmit="simulateRegister(event)">
+                <input type="text" placeholder="Full Name" required class="w-full p-3 border border-gray-300 rounded-lg focus:border-aura-primary outline-none transition-default mb-4">
+                <input type="email" placeholder="Email" required class="w-full p-3 border border-gray-300 rounded-lg focus:border-aura-primary outline-none transition-default mb-4">
+                <input type="password" placeholder="Password (min 4 characters)" required minlength="4" class="w-full p-3 border border-gray-300 rounded-lg focus:border-aura-primary outline-none transition-default mb-6">
+                <button type="submit" class="w-full py-3 bg-aura-secondary text-white font-bold rounded-lg hover:bg-red-500 transition-default">
+                    Register New Account
+                </button>
+            </form>
+            
+            <button id="auth-toggle-button" onclick="toggleAuthMode()" class="w-full py-2 mt-4 text-aura-primary font-medium rounded-lg hover:text-aura-dark-text transition-default">
+                Need an account? Register
+            </button>
+            <button onclick="closeLoginModal()" class="w-full py-2 mt-3 text-aura-medium-text font-medium rounded-lg hover:text-aura-dark-text transition-default">
+                Close
+            </button>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
