@@ -29,7 +29,7 @@ Tailwind CSS (CDN): Used exclusively for utility-first styling and responsive de
 
 Vanilla JavaScript (ES6+): Handles all logic, state management, routing, local storage, and DOM manipulation.
 
-🚀 Getting Started
+Getting Started
 
 Since this is a client-side application, getting it running locally is simple.
 
