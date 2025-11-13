@@ -1,7 +1,3 @@
-// script.js
-
-// --- LOCAL STORAGE UTILITIES ---
-
 function loadState(key, defaultValue) {
     try {
         const serializedState = localStorage.getItem(key);
@@ -939,4 +935,5 @@ window.closeLoginModal = closeLoginModal;
 window.toggleAuthMode = toggleAuthMode;
 window.simulateLogin = simulateLogin;
 window.simulateRegister = simulateRegister;
+
 window.simulateLogout = simulateLogout;
