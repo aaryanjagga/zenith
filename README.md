@@ -37,17 +37,11 @@ Prerequisites
 
 You only need a modern web browser and a code editor (like VS Code).
 
-Local Installation
+Local Installation :
 
-Clone the Repository:
-
-git clone [Your Repository URL Here]
-cd Zenith-Project
-
+Clone the Repository.
 
 Open in VS Code:
-
-code .
 
 
 Launch with Live Server:
